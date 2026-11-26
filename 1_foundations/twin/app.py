@@ -1,13 +1,15 @@
 from openai import OpenAI
 from context import TWIN_SYSTEM_PROMPT
 from tools import tools, handle_tool_calls
-from styles import CSS, JS, EXAMPLES
+from styles import CSS, JS, HEAD, EXAMPLES, EXAMPLE_LABELS, PLACEHOLDER, SUBTITLE
+from pathlib import Path
 from dotenv import load_dotenv
 import gradio as gr
 
 load_dotenv(override=True)
 
 MODEL_NAME = "gpt-5.4-mini"
+AVATARS = Path(__file__).parent / "avatars"
 
 openai = OpenAI()
 
@@ -31,7 +33,12 @@ if __name__ == "__main__":
     gr.ChatInterface(
         chat,
         examples=EXAMPLES,
-        title="Digital Twin",
-        description="Talk to my AI twin about my career",
-        chatbot=gr.Chatbot(show_label=False),
-    ).launch(css=CSS, js=JS, theme=gr.themes.Base())
+        example_labels=EXAMPLE_LABELS,
+        title="Han2.0",
+        description=SUBTITLE,
+        chatbot=gr.Chatbot(
+            show_label=False,
+            avatar_images=(str(AVATARS / "user.svg"), str(AVATARS / "bot.svg")),
+        ),
+        textbox=gr.Textbox(placeholder=PLACEHOLDER),
+    ).launch(css=CSS, js=JS, head=HEAD, theme=gr.themes.Base())
